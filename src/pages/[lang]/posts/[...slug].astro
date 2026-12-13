@@ -2,6 +2,7 @@
 import CategoryNav from "@/components/CategoryNav.astro";
 import Mermaid from "@/components/Mermaid.astro";
 import PostHeader from "@/components/PostHeader.astro";
+import PostItem from "@/components/PostItem.astro";
 import Video from "@/components/Video.astro";
 import Sidenote from "@/components/Sidenote.astro";
 import { languages, type LanguageKey } from "@/i18n/ui";
@@ -38,6 +39,11 @@ const t = useTranslations(lang);
 
 const ogImage = resolveOgImage({ kind: "posts", lang, slug, alt: headline });
 const { brand } = await getSiteConfig(lang);
+
+// Same-category internal linking: newest published posts, excluding this one.
+const relatedPosts = postsByLang(lang)
+  .filter((entry) => entry.id !== post.id && !entry.data.isDraft && entry.data.category === category)
+  .slice(0, 3);
 ---
 
 <BaseLayout
@@ -70,6 +76,18 @@ const { brand } = await getSiteConfig(lang);
             <Content components={{ Mermaid, Sidenote, Video }} />
           </div>
         </article>
+        {
+          relatedPosts.length > 0 && (
+            <section class="mt-12 border-t border-line pt-6">
+              <h2 class="text-lg uppercase tracking-wide">{t("posts.related")}</h2>
+              <ul class="mt-3 list-none space-y-2" role="list">
+                {relatedPosts.map((related) => (
+                  <PostItem post={related} lang={lang} />
+                ))}
+              </ul>
+            </section>
+          )
+        }
       </div>
     </div>
   </main>

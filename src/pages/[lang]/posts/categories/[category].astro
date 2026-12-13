@@ -34,6 +34,9 @@ const translatePath = useTranslatedPath(lang);
 			<CategoryNav categories={categories} lang={lang} active={category} />
 			<div class="md:min-w-0 md:flex-1">
 				<h1 class="text-3xl tracking-tight uppercase">{category}</h1>
+				<p class="mt-2 text-muted">
+					{t('categories.categoryDescription', { category, count: posts.length })}
+				</p>
 				<p class="label mt-2">
 					{t('posts.count', { count: posts.length })}
 				</p>

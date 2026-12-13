@@ -8,9 +8,7 @@ import {
 } from '@/i18n/ui';
 import { useTranslations } from '@/i18n/utils';
 import { withBase } from '@/utils/base';
-import { getSiteConfig } from '@/utils/siteConfig';
 
-const { brand } = await getSiteConfig(defaultLang);
 const t = useTranslations(defaultLang);
 const homeUrl = withBase(`/${defaultLang}/`);
 const postsUrl = withBase(`/${defaultLang}/posts/`);
@@ -42,7 +40,7 @@ const copy = Object.fromEntries(
 );
 ---
 
-<BaseLayout title={`${brand.name} · 404`} description={t('notfound.body')} noindex={true}>
+<BaseLayout title="404" description={t('notfound.body')} noindex={true}>
 	<main class="px-4 pb-12 pt-6">
 		<div class="max-w-4xl">
 			<p class="label" data-404="kicker">{t('notfound.kicker')}</p>
