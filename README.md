@@ -1,29 +1,53 @@
 # Print
 
-> A minimal, TUI-inspired blog theme powered by Astro v7 - [demo](https://riceball-tw.github.io/print/en/)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/hero-dark.svg">
+  <img alt="Print — a TUI-inspired Astro blog theme for bilingual technical writers" src="./docs/hero-light.svg">
+</picture>
 
-![test](./public/demo.jpg)
+**English** · [繁體中文](./README.zh-TW.md) · [简体中文](./README.zh-CN.md)
+
+A TUI-inspired Astro v7 blog theme for bilingual technical writers.
+
+- **Built-in i18n** — multilingual out of the box
+- **Mermaid → static SVG**, zero client JS
+- **SEO/GEO handled**: `llms.txt`, JSON-LD, hreflang sitemap, RSS
+
+[**Live demo**](https://riceball-tw.github.io/print/en/) · [繁體中文 demo](https://riceball-tw.github.io/print/zh-tw/) · [简体中文 demo](https://riceball-tw.github.io/print/zh-cn/) · [Astro theme catalog](https://astro.build/themes/details/print/)
+
+```sh
+npm create astro@latest -- --template riceball-tw/print
+```
+
+![Print article page with Expressive Code highlighting, category sidebar, and TUI navigation](./public/demo.jpg)
 
 ## Features
 
-- **TUI aesthetic** — blinking cursor, `[bracketed]` nav items, monospace metadata, hairline rules, light & dark themes
-- **[Mermaid diagrams](https://riceball-tw.github.io/print/en/posts/mermaid-gallery/)** — 30+ diagram types (flowchart, sequence, C4, Wardley map, Gantt, git graph…) rendered to **static SVG at build time** via [Pele](https://pele.run/), themed with the same CSS variables as the rest of the page — zero client-side JavaScript
-- **[Expressive Code](https://riceball-tw.github.io/print/en/posts/expressive-code-demo/)** — syntax highlighting, editor & terminal frames, line markers, word highlighting, and a copy button on every code block, themed by the site's light/dark toggle
-- **Built-in i18n** — English, 简体中文, 繁體中文 out of the box
-- **Two content types** — long-form `post`s and feed-style `note`s, each with its own index, detail page, and category pages
-- **Per-post & note OG images** — social cards (`1200×630`) generated in CI via [goog](https://github.com/riceball-tw/goog) from a customizable HTML template (`templates/og.html`), falling back to `public/og.jpg` locally
-- **Sitemap** — generated sitemap with per-entry `lastmod` from content frontmatter (`lastModifiedDate` or `publishDate`) and hreflang alternates for translations that actually exist
-- **llms.txt** — a generated `/llms.txt` Markdown index (site identity, key pages, recent posts/notes per language) for AI systems, following [llmstxt.org](https://llmstxt.org)
-- **RSS feeds** — `/rss.xml` (default language) plus per-language `/{lang}/rss.xml`, autodiscovered in `<head>` and linked in the footer; generated from the post/note collections with drafts excluded
-- **Structured data** — Schema.org JSON-LD on every page (`WebSite`/`Blog` on listings, `BlogPosting` on articles) with optional config-driven author identity
-- **Deploy anywhere** — [GitHub Pages](https://pages.github.com/) or [Cloudflare Pages](https://pages.cloudflare.com/), configured in one workflow
+- **TUI aesthetic** — blinking cursor, `[bracketed]` nav, light & dark
+- **[Mermaid](https://riceball-tw.github.io/print/en/posts/mermaid-gallery/)** — 30+ diagram types, static SVG at build time, 0 JS
+- **[Expressive Code](https://riceball-tw.github.io/print/en/posts/expressive-code-demo/)** — frames, line markers, copy button
+- **i18n** — multilingual routing, per-language RSS + hreflang
+- **Posts + notes** — two content types, each with index/category pages
+- **SEO/GEO** — `llms.txt`, JSON-LD author identity, sitemap `lastmod`, generated OG images
+- **Deploy anywhere** — GitHub Pages or Cloudflare Pages, one workflow
 
 ## Getting Started
+
+Scaffold a new site from the theme:
+
+```sh
+npm create astro@latest -- --template riceball-tw/print
+cd <your-project>
+pnpm install
+pnpm run dev        # http://localhost:4321
+```
+
+Or clone this repo directly if you want to hack on the theme itself:
 
 ```sh
 git clone https://github.com/riceball-tw/print.git .
 pnpm install
-pnpm run dev        # http://localhost:4321
+pnpm run dev
 ```
 
 ### Commands
@@ -161,6 +185,16 @@ pnpm preview
 └── vitest.config.ts
 ```
 
+## Sites Using Print
+
+- [WebDong / 網頁東東](https://www.webdong.dev/zh-tw/) — the author's multilingual blog, migrated onto Print
+
+Running Print on your site? Open a PR to add it here.
+
 ## License
 
 MIT
+
+---
+
+If Print saves you time, a ⭐ on this repo helps other writers find it.
