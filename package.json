@@ -1,7 +1,7 @@
 {
   "name": "print",
   "version": "0.0.1",
-  "description": "A minimal, TUI-inspired Astro blog theme for bilingual technical writers — EN/简体中文/繁體中文 i18n, Mermaid to static SVG, llms.txt, JSON-LD, RSS",
+  "description": "A minimal, TUI-inspired Astro blog theme for bilingual technical writers — built-in i18n, Mermaid to static SVG, llms.txt, JSON-LD, RSS",
   "homepage": "https://riceball-tw.github.io/print/en/",
   "repository": {
     "type": "git",

@@ -9,7 +9,7 @@
 
 A TUI-inspired Astro v7 blog theme for bilingual technical writers.
 
-- **EN / 简体中文 / 繁體中文** out of the box
+- **Built-in i18n** — multilingual out of the box
 - **Mermaid → static SVG**, zero client JS
 - **SEO/GEO handled**: `llms.txt`, JSON-LD, hreflang sitemap, RSS
 
@@ -26,7 +26,7 @@ npm create astro@latest -- --template riceball-tw/print
 - **TUI aesthetic** — blinking cursor, `[bracketed]` nav, light & dark
 - **[Mermaid](https://riceball-tw.github.io/print/en/posts/mermaid-gallery/)** — 30+ diagram types, static SVG at build time, 0 JS
 - **[Expressive Code](https://riceball-tw.github.io/print/en/posts/expressive-code-demo/)** — frames, line markers, copy button
-- **i18n** — English, 简体中文, 繁體中文; per-language RSS + hreflang
+- **i18n** — multilingual routing, per-language RSS + hreflang
 - **Posts + notes** — two content types, each with index/category pages
 - **SEO/GEO** — `llms.txt`, JSON-LD author identity, sitemap `lastmod`, generated OG images
 - **Deploy anywhere** — GitHub Pages or Cloudflare Pages, one workflow
@@ -187,7 +187,7 @@ pnpm preview
 
 ## Sites Using Print
 
-- [WebDong / 網頁東東](https://www.webdong.dev/zh-tw/) — the author's trilingual blog (EN / 简体中文 / 繁體中文), migrated onto Print
+- [WebDong / 網頁東東](https://www.webdong.dev/zh-tw/) — the author's multilingual blog, migrated onto Print
 
 Running Print on your site? Open a PR to add it here.
 

@@ -22,7 +22,7 @@
   <text x="88" y="232" font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif" font-size="39" fill="#45423c">A TUI-inspired Astro blog theme for</text>
   <text x="88" y="286" font-family="-apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif" font-size="39" fill="#45423c">bilingual technical writers.</text>
   <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" fill="#7a766c">
-    <text x="88" y="366">[ EN / 简体中文 / 繁體中文 ]</text>
+    <text x="88" y="366">[ BUILT-IN I18N ]</text>
     <text x="88" y="412">[ MERMAID → STATIC SVG · 0 JS ]</text>
     <text x="88" y="458">[ LLMS.TXT · JSON-LD · RSS ]</text>
   </g>
