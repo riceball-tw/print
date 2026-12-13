@@ -1,6 +1,9 @@
 # Print
 
-![Print — a TUI-inspired Astro blog theme for bilingual technical writers](./docs/hero.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/hero-dark.svg">
+  <img alt="Print — a TUI-inspired Astro blog theme for bilingual technical writers" src="./docs/hero-light.svg">
+</picture>
 
 **English** · [繁體中文](./README.zh-TW.md) · [简体中文](./README.zh-CN.md)
 

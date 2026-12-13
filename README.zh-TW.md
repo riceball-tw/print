@@ -1,6 +1,9 @@
 # Print
 
-![Print — 為雙語技術作者打造的 TUI 風格 Astro 部落格主題](./docs/hero.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/hero-dark.svg">
+  <img alt="Print — 為雙語技術作者打造的 TUI 風格 Astro 部落格主題" src="./docs/hero-light.svg">
+</picture>
 
 [English](./README.md) · **繁體中文** · [简体中文](./README.zh-CN.md)
 
