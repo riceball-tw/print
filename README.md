@@ -1,8 +1,20 @@
 # Print
 
-> A minimal, TUI-inspired blog theme powered by Astro v7 - [demo](https://riceball-tw.github.io/print/en/)
+![Print — a TUI-inspired Astro blog theme for bilingual technical writers](./docs/hero.svg)
 
-![test](./public/demo.jpg)
+**English** · [繁體中文](./README.zh-TW.md) · [简体中文](./README.zh-CN.md)
+
+A minimal, TUI-inspired blog theme powered by Astro v7, built for technical writers who publish in more than one language. English, 简体中文, and 繁體中文 work out of the box; Mermaid diagrams render to static SVG with zero client-side JavaScript; and SEO/GEO plumbing — `llms.txt`, JSON-LD author identity, hreflang sitemap, per-language RSS — is handled for you.
+
+[**Live demo**](https://riceball-tw.github.io/print/en/) · [繁體中文 demo](https://riceball-tw.github.io/print/zh-tw/) · [简体中文 demo](https://riceball-tw.github.io/print/zh-cn/) · [Astro theme catalog](https://astro.build/themes/details/print/)
+
+```sh
+npm create astro@latest -- --template riceball-tw/print
+```
+
+![Print article page with Expressive Code highlighting, category sidebar, and TUI navigation](./public/demo.jpg)
+
+**Print is for you if** you write technical posts (code + diagrams), publish in English and/or Chinese, and want a fast static blog you fully own — no CMS, no database, everything configured from files in your repo. **It's probably not for you if** you need a visual page builder, comments/accounts out of the box, or a marketing-site layout.
 
 ## Features
 
@@ -20,10 +32,21 @@
 
 ## Getting Started
 
+Scaffold a new site from the theme:
+
+```sh
+npm create astro@latest -- --template riceball-tw/print
+cd <your-project>
+pnpm install
+pnpm run dev        # http://localhost:4321
+```
+
+Or clone this repo directly if you want to hack on the theme itself:
+
 ```sh
 git clone https://github.com/riceball-tw/print.git .
 pnpm install
-pnpm run dev        # http://localhost:4321
+pnpm run dev
 ```
 
 ### Commands
@@ -161,6 +184,16 @@ pnpm preview
 └── vitest.config.ts
 ```
 
+## Sites Using Print
+
+- [WebDong / 網頁東東](https://www.webdong.dev/zh-tw/) — the author's trilingual blog (EN / 简体中文 / 繁體中文), migrated onto Print
+
+Running Print on your site? Open a PR to add it here.
+
 ## License
 
 MIT
+
+---
+
+If Print saves you time, a ⭐ on this repo helps other writers find it.
