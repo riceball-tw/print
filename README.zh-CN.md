@@ -42,6 +42,21 @@ pnpm run dev        # http://localhost:4321
 
 自定义方式、内容写作格式、部署与 OG 图片配置，请见 [英文 README](./README.md)。
 
+## 文章视频
+
+文章可以附上预先渲染好的视频版（例如用自己的管线渲染一次、放在 CDN 或对象存储的短讲解视频）。在 frontmatter 加上选填的 `video`，主题会在文章上方显示播放器（`preload="none"`，读者按下播放前不会下载任何东西），并在文章 JSON-LD 中加入 `VideoObject`。主题在构建网站时不会渲染视频，视频如何产生由你决定。
+
+```mdx
+---
+video:
+  src: "https://media.example.com/posts/hello.mp4" # 绝对网址或站内相对路径
+  poster: "https://media.example.com/posts/hello.jpg" # 选填
+  duration: 167 # 选填，秒
+---
+```
+
+不设置 `video` 时，文章显示与原本完全相同。
+
 ## 使用 Print 的网站
 
 - [WebDong / 網頁東東](https://www.webdong.dev/zh-tw/) — 作者本人的三语博客（EN / 简体中文 / 繁體中文），已迁移到 Print
