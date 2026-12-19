@@ -97,6 +97,18 @@ Set the optional `brand.slogan` in `src/content/website/{lang}/config.json` to s
 
 Keep the slogan brief — it has to survive title truncation. `brand.description` may be a full paragraph, so it is used only for the meta description and structured data, never rendered as page copy. Leave the slogan unset and the homepage has no intro line and its title is the brand name alone.
 
+### Languages
+
+Print ships with English, 简体中文 and 繁體中文, but the language set is yours to change — routing, per-language RSS, hreflang and the sitemap all derive from one list. To add a language (say Japanese):
+
+1. In `src/i18n/ui.ts`, add the language to `languages`, `languageTags` (its BCP 47 tag, used for `<html lang>` and hreflang) and `languageShortNames`, then add a UI dictionary next to `en`/`zhCn`/`zhTw` and register it in `ui`. Missing keys fall back to the default language, so a partial translation still builds.
+2. Create `src/content/{post,note,website}/ja/` — copy `src/content/website/en/config.json` as the starting point for brand name, slogan and description.
+3. Add the language's copy to the `copy` record in `src/pages/[lang]/about.astro` (TypeScript will point at it if you forget).
+
+Removing a language is the same steps in reverse: delete its entries from `ui.ts`, its content folders, and its `about.astro` copy. Set `defaultLang` in `ui.ts` to whichever language should own the root redirect and `x-default` hreflang.
+
+Translations are first-class content, not a requirement: a post that exists in only one language gets hreflang alternates only for the versions that actually exist.
+
 ### Writing Content
 
 Content lives in `src/content/{post|note}/{lang}/{slug}/index.mdx`.
