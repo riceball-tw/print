@@ -55,7 +55,8 @@ const { brand } = await getSiteConfig(lang);
       <div class="hidden md:block">
         <CategoryNav categories={categories} lang={lang} active={category} />
       </div>
-      <div class="md:min-w-0 md:flex-1">
+      {/* Container so Mermaid figures can break out to this column's full width. */}
+      <div class="@container md:min-w-0 md:flex-1">
         <article>
           <PostHeader
             headline={headline}
