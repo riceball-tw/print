@@ -115,7 +115,7 @@ Draft posts (`isDraft: true`, the default) are visible in development and exclud
 
 ### Post Video
 
-A post can carry a pre-rendered video version — for example a short explainer rendered once by your own pipeline and hosted on a CDN or object storage. Add the optional `video` frontmatter and the theme renders a player above the article (`preload="none"`, so nothing downloads until a reader presses play) and nests a `VideoObject` in the post's JSON-LD. The theme never renders video during a site build; how the file is produced is up to you.
+A post can carry a pre-rendered video version — for example a short explainer rendered once by your own pipeline and hosted on a CDN or object storage. Add the optional `video` frontmatter and the theme renders a compact video row under the article header that expands to a player on click (`preload="none"`, so nothing downloads until a reader presses play) and nests a `VideoObject` in the post's JSON-LD. The theme never renders video during a site build; how the file is produced is up to you.
 
 ```mdx
 ---
