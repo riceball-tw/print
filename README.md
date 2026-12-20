@@ -65,15 +65,15 @@ pnpm run dev
 
 ### Customization
 
-| What                                     | Where                                    |
-| :--------------------------------------- | :--------------------------------------- |
-| Site config (brand, nav, socials)        | `src/content/website/{lang}/config.json` |
-| Posts & notes                            | `src/content/post`, `src/content/note`   |
-| Translations                             | `src/i18n/ui.ts`                         |
-| Styles & tokens                          | `src/styles/global.css`                  |
-| Expressive Code themes                   | `ec.config.mjs`                          |
-| OG image template                        | `templates/og.html`                      |
-| Deployment base path                     | `astro.config.mjs`                       |
+| What                              | Where                                    |
+| :-------------------------------- | :--------------------------------------- |
+| Site config (brand, nav, socials) | `src/content/website/{lang}/config.json` |
+| Posts & notes                     | `src/content/post`, `src/content/note`   |
+| Translations                      | `src/i18n/ui.ts`                         |
+| Styles & tokens                   | `src/styles/global.css`                  |
+| Expressive Code themes            | `ec.config.mjs`                          |
+| OG image template                 | `templates/og.html`                      |
+| Deployment base path              | `astro.config.mjs`                       |
 
 ### Author Identity & Structured Data
 
@@ -124,6 +124,21 @@ publishDate: 2026-01-01
 ```
 
 Draft posts (`isDraft: true`, the default) are visible in development and excluded from production builds.
+
+### Post Video
+
+A post can carry a pre-rendered video version — for example a short explainer rendered once by your own pipeline and hosted on a CDN or object storage. Add the optional `video` frontmatter and the theme renders a compact video row under the article header that expands to a player on click (`preload="none"`, so nothing downloads until a reader presses play) and nests a `VideoObject` in the post's JSON-LD. The theme never renders video during a site build; how the file is produced is up to you.
+
+```mdx
+---
+video:
+  src: "https://media.example.com/posts/hello.mp4" # absolute URL or site-relative path
+  poster: "https://media.example.com/posts/hello.jpg" # optional
+  duration: 167 # optional, seconds
+---
+```
+
+Leave `video` unset and the post renders exactly as before.
 
 ### Deployment
 
