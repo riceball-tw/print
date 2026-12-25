@@ -5,6 +5,7 @@ import PostHeader from "@/components/PostHeader.astro";
 import PostVideo from "@/components/PostVideo.astro";
 import Video from "@/components/Video.astro";
 import Sidenote from "@/components/Sidenote.astro";
+import SupportMe from "@/components/SupportMe.astro";
 import { languages, type LanguageKey } from "@/i18n/ui";
 import {
   getLangFromUrl,
@@ -73,6 +74,7 @@ const { brand } = await getSiteConfig(lang);
           {video && <PostVideo video={video} title={headline} lang={lang} />}
           <div class="prose mt-8">
             <Content components={{ Mermaid, Sidenote, Video }} />
+            <SupportMe supportMe={brand.supportMe} brandName={brand.name} lang={lang} />
           </div>
         </article>
       </div>

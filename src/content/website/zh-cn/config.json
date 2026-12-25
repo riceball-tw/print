@@ -12,7 +12,15 @@
         "name": "GitHub",
         "url": "https://github.com/riceball-tw/print"
       }
-    ]
+    ],
+    "supportMe": {
+      "links": [
+        {
+          "name": "欢迎于 GitHub 上给颗星",
+          "url": "https://github.com/riceball-tw/print"
+        }
+      ]
+    }
   },
   "navigation": [
     {
