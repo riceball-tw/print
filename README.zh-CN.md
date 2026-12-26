@@ -23,7 +23,7 @@ npm create astro@latest -- --template riceball-tw/print
 
 ## 功能
 
-- **TUI 美学** — 闪烁光标、`[括号]` 导航、明亮与深色主题
+- **TUI 美学** — 闪烁光标、`[括号]` 导航、明暗主题与五种配色风格
 - **[Mermaid](https://riceball-tw.github.io/print/en/posts/mermaid-gallery/)** — 30+ 种图表，构建时渲染静态 SVG，0 JS
 - **[Expressive Code](https://riceball-tw.github.io/print/en/posts/expressive-code-demo/)** — 外框、行标记、复制按钮
 - **i18n** — English、简体中文、繁體中文；各语言 RSS + hreflang

@@ -51,10 +51,10 @@ describe("HeadSeo", () => {
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"',
     );
     expect(html).toContain(
-      '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2"',
+      '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"',
     );
     expect(html).toContain(
-      '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161615"',
+      '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111113"',
     );
   });
 

@@ -23,7 +23,7 @@ npm create astro@latest -- --template riceball-tw/print
 
 ## Features
 
-- **TUI aesthetic** — blinking cursor, `[bracketed]` nav, light & dark
+- **TUI aesthetic** — blinking cursor, `[bracketed]` nav, light & dark, five color styles
 - **[Mermaid](https://riceball-tw.github.io/print/en/posts/mermaid-gallery/)** — 30+ diagram types, static SVG at build time, 0 JS
 - **[Expressive Code](https://riceball-tw.github.io/print/en/posts/expressive-code-demo/)** — frames, line markers, copy button
 - **i18n** — multilingual routing, per-language RSS + hreflang
