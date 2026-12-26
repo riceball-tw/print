@@ -9,7 +9,11 @@ export default defineEcConfig({
   // The site's toggle sets `data-theme="light"` / `"dark"`, while the themes
   // are named `github-light` / `github-dark`. Renaming each theme to its type
   // lets Expressive Code's default `[data-theme='<name>']` selector match the
-  // site, so `themeCssSelector` does not need to be overridden.
+  // site, so `themeCssSelector` does not need to be overridden. The syntax
+  // theme — tokens, code background, frame chrome — follows the reading
+  // environment only, never the color style: github tokens on a saturated
+  // style ground (red keywords on cobalt) vibrate and lose contrast, so a
+  // code block keeps its theme's own neutral ground on every style.
   customizeTheme: (theme) => {
     theme.name = theme.type;
   },
@@ -18,9 +22,10 @@ export default defineEcConfig({
   useDarkModeMediaQuery: false,
   styleOverrides: {
     // Square corners and hairline borders, to match the printed layout.
+    // Colors are left to the syntax theme (see above) — no codeBackground
+    // override, or the code ground would follow the color style again.
     borderRadius: "0",
     borderColor: "var(--color-line)",
-    codeBackground: "var(--color-paper)",
     codeFontFamily: "var(--font-mono)",
     uiFontFamily: "var(--font-mono)",
     codeFontSize: "0.85rem",

@@ -28,12 +28,20 @@ const homeUrl = translatePath('/');
 	<head>
 		<HeadSeo {...Astro.props} />
 		<script is:inline>
+			// Apply the saved theme and style before first paint, so a reader
+			// who picked cobalt in dark never flashes paper in light.
 			try {
 				const theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+				const savedStyle = localStorage.getItem("style");
+				const style = ["paper", "spruce", "cobalt", "tomato", "rose"].includes(savedStyle)
+					? savedStyle
+					: "paper";
 				document.documentElement.dataset.theme = theme;
+				document.documentElement.dataset.style = style;
 				document.documentElement.style.colorScheme = theme;
 			} catch {
 				document.documentElement.dataset.theme = "light";
+				document.documentElement.dataset.style = "paper";
 				document.documentElement.style.colorScheme = "light";
 			}
 		</script>
@@ -53,18 +61,28 @@ const homeUrl = translatePath('/');
 					<AppLogo name={brand.name} href={homeUrl} />
 					<AppNavbar navigation={nav} path={path} />
 				</header>
-				<div class="flex shrink-0 items-center gap-4 md:mt-auto md:block">
+				<div
+					class="flex shrink-0 items-center gap-4 md:mt-auto md:flex-col md:items-start md:gap-2"
+				>
 					<LanguagePicker lang={lang} path={path} label={t('language.select')} />
 					<button
 						data-test="theme-toggle"
 						type="button"
-						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink md:mt-5"
+						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink md:mt-3"
 						aria-label={t('theme.toggle')}
 						aria-pressed="false"
 						data-light-label={t('theme.light')}
 						data-dark-label={t('theme.dark')}
 					>
 						{t('theme.light')}
+					</button>
+					<button
+						data-test="style-toggle"
+						type="button"
+						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink"
+						aria-label={t('style.toggle')}
+					>
+						[paper]
 					</button>
 				</div>
 			</div>
@@ -81,11 +99,21 @@ const homeUrl = translatePath('/');
 		</div>
 		<script>
 			import { startFaviconBlink } from '@/utils/favicon';
-			import { getTheme, themeStorageKey, toggleTheme } from '@/utils/theme';
+			import {
+				getStyle,
+				getTheme,
+				nextStyle,
+				styleStorageKey,
+				themeStorageKey,
+				toggleTheme,
+				type Style,
+			} from '@/utils/theme';
 
 			startFaviconBlink();
 
 			const toggle = document.querySelector<HTMLButtonElement>('[data-test="theme-toggle"]');
+			const styleToggle =
+				document.querySelector<HTMLButtonElement>('[data-test="style-toggle"]');
 
 			const applyTheme = (theme: 'light' | 'dark') => {
 				document.documentElement.dataset.theme = theme;
@@ -104,6 +132,21 @@ const homeUrl = translatePath('/');
 				theme = toggleTheme(theme);
 				localStorage.setItem(themeStorageKey, theme);
 				applyTheme(theme);
+			});
+
+			// Style names stay in English in every language, like a TUI menu.
+			const applyStyle = (style: Style) => {
+				document.documentElement.dataset.style = style;
+				if (styleToggle) styleToggle.textContent = `[${style}]`;
+			};
+
+			let style = getStyle(localStorage.getItem(styleStorageKey));
+			applyStyle(style);
+
+			styleToggle?.addEventListener('click', () => {
+				style = nextStyle(style);
+				localStorage.setItem(styleStorageKey, style);
+				applyStyle(style);
 			});
 		</script>
 	</body>
