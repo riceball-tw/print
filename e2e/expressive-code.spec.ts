@@ -53,12 +53,13 @@ test("code blocks keep a neutral ground in saturated color styles", async ({ pag
   const pre = page.locator(".expressive-code pre").first();
   const background = () => pre.evaluate((element) => getComputedStyle(element).backgroundColor);
 
-  // Syntax tokens are designed for white / coal grounds; on a saturated
-  // style ground they vibrate and lose contrast, so the code plate stays
-  // neutral while the page around it takes the style color.
+  // The syntax theme follows the reading environment only, never the
+  // color style: github tokens on a saturated style ground vibrate and
+  // lose contrast, so the code plate keeps the theme's own neutral
+  // ground (github-light white, github-dark #24292e) on every style.
   for (const [style, theme, expected] of [
-    ["cobalt", "dark", "rgb(17, 17, 19)"],
-    ["tomato", "dark", "rgb(17, 17, 19)"],
+    ["cobalt", "dark", "rgb(36, 41, 46)"],
+    ["tomato", "dark", "rgb(36, 41, 46)"],
     ["rose", "light", "rgb(255, 255, 255)"],
     ["spruce", "light", "rgb(255, 255, 255)"],
   ] as const) {

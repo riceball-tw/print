@@ -34,15 +34,6 @@
    */
   --color-paper: #ffffff;
   --color-ink: #16161a;
-  /*
-   * Code blocks sit on their own neutral ground in every style: white in
-   * light, coal in dark. The syntax themes are designed for those two
-   * grounds; their tokens on a saturated style ground (red keywords on
-   * cobalt, marker washes on spruce) vibrate and lose contrast. A neutral
-   * plate inset into the colored page reads better and looks deliberate.
-   * Style rules below never override this.
-   */
-  --color-code: #ffffff;
   --color-muted: color-mix(in srgb, var(--color-ink) 78%, var(--color-paper));
   --color-accent: #ff3b00;
   --color-info: #2563eb;
@@ -66,7 +57,6 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #111113;
   --color-ink: #f1f1ee;
-  --color-code: #111113;
   --color-accent: #ff6b3d;
   --color-info: #60a5fa;
   --color-warning: #fbbf24;
