@@ -46,3 +46,31 @@ test("code blocks follow the site theme toggle", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(dark).not.toBe(light);
 });
+
+test("code blocks keep a neutral ground in saturated color styles", async ({ page }) => {
+  await page.goto("/en/posts/e2e-expressive-code-demo/");
+
+  const pre = page.locator(".expressive-code pre").first();
+  const background = () => pre.evaluate((element) => getComputedStyle(element).backgroundColor);
+
+  // Syntax tokens are designed for white / coal grounds; on a saturated
+  // style ground they vibrate and lose contrast, so the code plate stays
+  // neutral while the page around it takes the style color.
+  for (const [style, theme, expected] of [
+    ["cobalt", "dark", "rgb(17, 17, 19)"],
+    ["tomato", "dark", "rgb(17, 17, 19)"],
+    ["rose", "light", "rgb(255, 255, 255)"],
+    ["spruce", "light", "rgb(255, 255, 255)"],
+  ] as const) {
+    await page.evaluate(
+      ([style, theme]) => {
+        localStorage.setItem("style", style);
+        localStorage.setItem("theme", theme);
+      },
+      [style, theme],
+    );
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-style", style);
+    await expect.poll(background).toBe(expected);
+  }
+});

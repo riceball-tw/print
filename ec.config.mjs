@@ -20,13 +20,22 @@ export default defineEcConfig({
     // Square corners and hairline borders, to match the printed layout.
     borderRadius: "0",
     borderColor: "var(--color-line)",
-    codeBackground: "var(--color-paper)",
+    // Code sits on its own neutral ground in every color style (see
+    // --color-code in global.css); the frame chrome follows it so no
+    // github-dark tab bar is left floating on a saturated page.
+    codeBackground: "var(--color-code)",
     codeFontFamily: "var(--font-mono)",
     uiFontFamily: "var(--font-mono)",
     codeFontSize: "0.85rem",
     codeLineHeight: "1.6",
     frames: {
       shadowColor: "transparent",
+      editorTabBarBackground: "var(--color-code)",
+      editorActiveTabBackground: "var(--color-code)",
+      editorActiveTabForeground: "var(--color-ink)",
+      terminalTitlebarBackground: "var(--color-code)",
+      terminalTitlebarForeground: "var(--color-ink)",
+      inlineButtonForeground: "var(--color-ink)",
     },
   },
 });
