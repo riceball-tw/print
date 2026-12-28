@@ -298,7 +298,9 @@ html[data-style="rose"][data-theme="dark"] {
    * font-size matches .prose so 68ch is the same measure.
    */
   .ascii-figure {
-    --fig-w: 14rem;
+    /* Fluid: exactly the room right of the prose measure, capped. The left
+       edge stays beside the measure; the figure only grows rightward. */
+    --fig-w: clamp(14rem, calc(100cqw - 68ch - 1.5rem), 30rem);
     display: none;
     float: right;
     width: var(--fig-w);
@@ -309,12 +311,6 @@ html[data-style="rose"][data-theme="dark"] {
   /* Below 64rem there is no room right of the measure, so no figure. */
   @media (min-width: 64rem) {
     .ascii-figure { display: block; }
-  }
-  @media (min-width: 80rem) {
-    .ascii-figure { --fig-w: 18rem; }
-  }
-  @media (min-width: 96rem) {
-    .ascii-figure { --fig-w: 20rem; }
   }
   /* A short post must not let the floated figure spill past the body. */
   .prose::after {
