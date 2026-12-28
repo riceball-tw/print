@@ -14,6 +14,8 @@ export interface Props {
   /** Visible byline, from the optional `brand.author` site config. */
   author?: BrandAuthor;
   lang?: LanguageKey;
+  /** spinning-ascii figure name shown beside the title. Omit for none. */
+  asciiFigure?: string;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   lastModifiedDate,
   author,
   lang = "en",
+  asciiFigure,
 } = Astro.props;
 const translatePath = useTranslatedPath(lang);
 const t = useTranslations(lang);
@@ -32,6 +35,16 @@ const showUpdated =
   lastModifiedDate !== undefined && formatDate(lastModifiedDate) !== formatDate(publishDate);
 ---
 
+{asciiFigure && (
+  <div class="ascii-figure" aria-hidden="true">
+    <spinning-ascii
+      figure={asciiFigure}
+      speed="0.6"
+      label=""
+      style="--ascii-color: var(--color-ink)"
+    />
+  </div>
+)}
 <header>
   <p class="label">
     <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time> · <a href={`${translatePath(`/posts/categories/${slugify(category)}`)}/`}>{category}</a>
@@ -57,3 +70,9 @@ const showUpdated =
   <h1 class="mt-2 text-3xl tracking-tight md:text-4xl">{headline}</h1>
   {showSubHeadline && <p class="mt-3 text-lg text-muted">{subHeadline}</p>}
 </header>
+
+{asciiFigure && (
+  <script>
+    import "spinning-ascii/tag";
+  </script>
+)}

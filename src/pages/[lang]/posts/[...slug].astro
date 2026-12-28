@@ -16,6 +16,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { resolveOgImage } from "@/utils/og";
 import { categoriesByLang, postsByLang } from "@/utils/posts.ts";
 import { getSiteConfig } from "@/utils/siteConfig";
+import { asciiFigureForSlug } from "@/utils/asciiFigure";
 import { render } from "astro:content";
 
 export function getStaticPaths() {
@@ -70,6 +71,7 @@ const { brand } = await getSiteConfig(lang);
             lastModifiedDate={lastModifiedDate}
             author={brand.author}
             lang={lang}
+            asciiFigure={asciiFigureForSlug(slug)}
           />
           {video && <PostVideo video={video} title={headline} lang={lang} />}
           <div class="prose mt-8">
