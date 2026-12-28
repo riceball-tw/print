@@ -359,6 +359,13 @@ html[data-style="rose"][data-theme="dark"] {
    * from the theme tokens instead — ink border on the paper ground, accent
    * fill with a paper check when ticked — so every style in light and dark
    * stays legible. The checkbox replaces the list bullet.
+   *
+   * Inputs do not inherit font size, so without `font-size: inherit` every
+   * em below resolves against the UA control size (~13px) instead of the
+   * prose size. An inline-grid takes its baseline from its centered check,
+   * not its bottom edge, so centering the box on the cap height (~0.36em
+   * above the baseline) takes a positive vertical-align: the offset plus
+   * half the check height lands on that center.
    */
   .prose li:has(> input[type="checkbox"]) {
     list-style: none;
@@ -368,20 +375,21 @@ html[data-style="rose"][data-theme="dark"] {
     appearance: none;
     display: inline-grid;
     place-content: center;
-    width: 0.95em;
-    height: 0.95em;
+    font-size: inherit;
+    width: 0.85em;
+    height: 0.85em;
     margin: 0 0.45em 0 0;
     border: 1.5px solid var(--color-ink);
     background: var(--color-paper);
-    vertical-align: -0.12em;
+    vertical-align: 0.11em;
     cursor: default;
     opacity: 1;
   }
 
   .prose input[type="checkbox"]::after {
     content: "";
-    width: 0.55em;
-    height: 0.55em;
+    width: 0.5em;
+    height: 0.5em;
     background: var(--color-paper);
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     transform: scale(0);
