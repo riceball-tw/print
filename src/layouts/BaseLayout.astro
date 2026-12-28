@@ -49,20 +49,26 @@ const homeUrl = translatePath('/');
 	</head>
 	<body>
 		<div class="flex flex-1 flex-col md:flex-row">
+			{/*
+				On narrow screens the controls wrap below the nav as one group
+				(flex-wrap here, natural width on the header) instead of the nav
+				links breaking across rows: at 320px the links and the three
+				bracketed controls cannot share one line at this type size.
+			*/}
 			<div
 				data-test="sidebar"
-				class="sticky top-0 z-10 flex min-h-(--navbar-height) w-full items-center justify-between gap-4 border-b border-line bg-paper px-4 py-2.5 md:h-dvh md:w-auto md:min-w-(--navbar-width) md:max-w-60 md:shrink-0 md:self-start md:flex-col md:items-start md:justify-start md:overflow-y-auto md:border-b-0 md:px-4 md:py-5"
+				class="sticky top-0 z-10 flex min-h-(--navbar-height) w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-paper px-4 py-2.5 md:h-dvh md:w-auto md:min-w-(--navbar-width) md:max-w-60 md:shrink-0 md:self-start md:flex-col md:flex-nowrap md:items-start md:justify-start md:overflow-y-auto md:border-b-0 md:px-4 md:py-5"
 			>
 				<header
 					id="top"
 					data-test="navbar"
-					class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 md:w-full md:flex-none md:flex-col md:flex-nowrap md:items-start md:gap-4"
+					class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 md:w-full md:flex-col md:flex-nowrap md:items-start md:gap-4"
 				>
 					<AppLogo name={brand.name} href={homeUrl} />
 					<AppNavbar navigation={nav} path={path} />
 				</header>
 				<div
-					class="flex shrink-0 items-center gap-4 md:mt-auto md:flex-col md:items-start md:gap-2"
+					class="flex shrink-0 items-center gap-3 md:mt-auto md:flex-col md:items-start md:gap-2"
 				>
 					<LanguagePicker lang={lang} path={path} label={t('language.select')} />
 					<button

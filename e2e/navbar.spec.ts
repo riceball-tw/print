@@ -116,7 +116,12 @@ test("navbar adapts to long brand names across viewports without overflowing or 
         expect(navBox.y).toBeGreaterThanOrEqual(logoBox.y + logoBox.height - 1);
         expect(mainBox.x).toBeGreaterThanOrEqual(sidebarBox.x + sidebarBox.width - 1);
       } else {
-        expect(navbarBox.x + navbarBox.width).toBeLessThanOrEqual(toggleBox.x + 1);
+        // The controls sit right of the navbar, or wrap below it as one
+        // group when a long brand leaves no room — never overlapping it.
+        const separated =
+          navbarBox.x + navbarBox.width <= toggleBox.x + 1 ||
+          navbarBox.y + navbarBox.height <= toggleBox.y + 1;
+        expect(separated).toBe(true);
         expect(mainBox.y).toBeGreaterThanOrEqual(sidebarBox.y + sidebarBox.height - 1);
       }
 
@@ -126,4 +131,37 @@ test("navbar adapts to long brand names across viewports without overflowing or 
       expect(overflow).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("at 320px the nav links stay on one line and the controls wrap below them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/en/posts/");
+
+  const nav = page.getByTestId("navbar").getByRole("navigation");
+  const links = nav.getByRole("link");
+  const boxes = [];
+  for (let i = 0; i < (await links.count()); i++) {
+    const box = await links.nth(i).boundingBox();
+    if (box) boxes.push(box);
+  }
+  expect(boxes.length).toBeGreaterThan(1);
+  // One row: every visible link shares the first link's y.
+  for (const box of boxes) expect(Math.abs(box.y - boxes[0].y)).toBeLessThanOrEqual(1);
+
+  // The language/theme/style controls form their own row underneath,
+  // left-aligned with the nav, instead of squeezing the links apart.
+  const navBox = (await nav.boundingBox())!;
+  const languageBox = (await page.getByTestId("language-picker").boundingBox())!;
+  const themeBox = (await page.getByTestId("theme-toggle").boundingBox())!;
+  const styleBox = (await page.getByTestId("style-toggle").boundingBox())!;
+  expect(languageBox.y).toBeGreaterThanOrEqual(navBox.y + navBox.height - 1);
+  expect(Math.abs(languageBox.x - navBox.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(themeBox.y - styleBox.y)).toBeLessThanOrEqual(1);
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });
