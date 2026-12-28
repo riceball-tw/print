@@ -97,3 +97,27 @@ test("an unknown saved style falls back to paper", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-style", "paper");
   await expect(page.getByTestId("style-toggle")).toHaveText("[paper]");
 });
+
+test("task list checkboxes follow the palette on saturated dark grounds", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("style", "cobalt");
+    localStorage.setItem("theme", "dark");
+  });
+  await page.goto("/en/posts/ai-code-review-checklist/");
+
+  const checkbox = page.locator('.prose input[type="checkbox"]').first();
+  await expect(checkbox).toBeVisible();
+  // Ink border on the cobalt ground, not the near-black native control.
+  await expect
+    .poll(() => checkbox.evaluate((element) => getComputedStyle(element).borderTopColor))
+    .toBe("rgb(246, 242, 228)");
+  await expect
+    .poll(() => checkbox.evaluate((element) => getComputedStyle(element).backgroundColor))
+    .toBe("rgb(29, 59, 196)");
+  // The checkbox replaces the bullet.
+  await expect
+    .poll(() =>
+      checkbox.evaluate((element) => getComputedStyle(element.closest("li")!).listStyleType),
+    )
+    .toBe("none");
+});
