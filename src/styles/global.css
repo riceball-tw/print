@@ -352,6 +352,50 @@ html[data-style="rose"][data-theme="dark"] {
     margin-top: 0.35em;
   }
 
+  /*
+   * Markdown task lists render disabled native checkboxes, which follow
+   * color-scheme rather than the palette: on a saturated dark ground
+   * (cobalt, tomato) they come out near-black and vanish. Draw the box
+   * from the theme tokens instead — ink border on the paper ground, accent
+   * fill with a paper check when ticked — so every style in light and dark
+   * stays legible. The checkbox replaces the list bullet.
+   */
+  .prose li:has(> input[type="checkbox"]) {
+    list-style: none;
+  }
+
+  .prose input[type="checkbox"] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 0.95em;
+    height: 0.95em;
+    margin: 0 0.45em 0 0;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-paper);
+    vertical-align: -0.12em;
+    cursor: default;
+    opacity: 1;
+  }
+
+  .prose input[type="checkbox"]::after {
+    content: "";
+    width: 0.55em;
+    height: 0.55em;
+    background: var(--color-paper);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+  }
+
+  .prose input[type="checkbox"]:checked {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .prose input[type="checkbox"]:checked::after {
+    transform: scale(1);
+  }
+
   .prose a {
     text-decoration: underline;
     text-decoration-color: var(--color-accent);
