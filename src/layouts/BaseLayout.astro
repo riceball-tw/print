@@ -28,12 +28,20 @@ const homeUrl = translatePath('/');
 	<head>
 		<HeadSeo {...Astro.props} />
 		<script is:inline>
+			// Apply the saved theme and style before first paint, so a reader
+			// who picked cobalt in dark never flashes paper in light.
 			try {
 				const theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+				const savedStyle = localStorage.getItem("style");
+				const style = ["paper", "spruce", "cobalt", "tomato", "rose"].includes(savedStyle)
+					? savedStyle
+					: "paper";
 				document.documentElement.dataset.theme = theme;
+				document.documentElement.dataset.style = style;
 				document.documentElement.style.colorScheme = theme;
 			} catch {
 				document.documentElement.dataset.theme = "light";
+				document.documentElement.dataset.style = "paper";
 				document.documentElement.style.colorScheme = "light";
 			}
 		</script>
@@ -41,30 +49,46 @@ const homeUrl = translatePath('/');
 	</head>
 	<body>
 		<div class="flex flex-1 flex-col md:flex-row">
+			{/*
+				On narrow screens the controls wrap below the nav as one group
+				(flex-wrap here, natural width on the header) instead of the nav
+				links breaking across rows: at 320px the links and the three
+				bracketed controls cannot share one line at this type size.
+			*/}
 			<div
 				data-test="sidebar"
-				class="sticky top-0 z-10 flex min-h-(--navbar-height) w-full items-center justify-between gap-4 border-b border-line bg-paper px-4 py-2.5 md:h-dvh md:w-auto md:min-w-(--navbar-width) md:max-w-60 md:shrink-0 md:self-start md:flex-col md:items-start md:justify-start md:overflow-y-auto md:border-b-0 md:px-4 md:py-5"
+				class="sticky top-0 z-10 flex min-h-(--navbar-height) w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-paper px-4 py-2.5 md:h-dvh md:w-auto md:min-w-(--navbar-width) md:max-w-60 md:shrink-0 md:self-start md:flex-col md:flex-nowrap md:items-start md:justify-start md:overflow-y-auto md:border-b-0 md:px-4 md:py-5"
 			>
 				<header
 					id="top"
 					data-test="navbar"
-					class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 md:w-full md:flex-none md:flex-col md:flex-nowrap md:items-start md:gap-4"
+					class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 md:w-full md:flex-col md:flex-nowrap md:items-start md:gap-4"
 				>
 					<AppLogo name={brand.name} href={homeUrl} />
 					<AppNavbar navigation={nav} path={path} />
 				</header>
-				<div class="flex shrink-0 items-center gap-4 md:mt-auto md:block">
+				<div
+					class="flex shrink-0 items-center gap-3 md:mt-auto md:flex-col md:items-start md:gap-2"
+				>
 					<LanguagePicker lang={lang} path={path} label={t('language.select')} />
 					<button
 						data-test="theme-toggle"
 						type="button"
-						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink md:mt-5"
+						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink md:mt-3"
 						aria-label={t('theme.toggle')}
 						aria-pressed="false"
 						data-light-label={t('theme.light')}
 						data-dark-label={t('theme.dark')}
 					>
 						{t('theme.light')}
+					</button>
+					<button
+						data-test="style-toggle"
+						type="button"
+						class="label cursor-pointer appearance-none border-0 bg-transparent p-0 text-muted hover:text-ink"
+						aria-label={t('style.toggle')}
+					>
+						[paper]
 					</button>
 				</div>
 			</div>
@@ -81,11 +105,21 @@ const homeUrl = translatePath('/');
 		</div>
 		<script>
 			import { startFaviconBlink } from '@/utils/favicon';
-			import { getTheme, themeStorageKey, toggleTheme } from '@/utils/theme';
+			import {
+				getStyle,
+				getTheme,
+				nextStyle,
+				styleStorageKey,
+				themeStorageKey,
+				toggleTheme,
+				type Style,
+			} from '@/utils/theme';
 
 			startFaviconBlink();
 
 			const toggle = document.querySelector<HTMLButtonElement>('[data-test="theme-toggle"]');
+			const styleToggle =
+				document.querySelector<HTMLButtonElement>('[data-test="style-toggle"]');
 
 			const applyTheme = (theme: 'light' | 'dark') => {
 				document.documentElement.dataset.theme = theme;
@@ -104,6 +138,21 @@ const homeUrl = translatePath('/');
 				theme = toggleTheme(theme);
 				localStorage.setItem(themeStorageKey, theme);
 				applyTheme(theme);
+			});
+
+			// Style names stay in English in every language, like a TUI menu.
+			const applyStyle = (style: Style) => {
+				document.documentElement.dataset.style = style;
+				if (styleToggle) styleToggle.textContent = `[${style}]`;
+			};
+
+			let style = getStyle(localStorage.getItem(styleStorageKey));
+			applyStyle(style);
+
+			styleToggle?.addEventListener('click', () => {
+				style = nextStyle(style);
+				localStorage.setItem(styleStorageKey, style);
+				applyStyle(style);
 			});
 		</script>
 	</body>

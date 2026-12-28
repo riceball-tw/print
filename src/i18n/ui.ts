@@ -71,6 +71,7 @@ const en = {
   "theme.toggle": "Toggle color theme",
   "theme.light": "[light]",
   "theme.dark": "[dark]",
+  "style.toggle": "Cycle color style",
 } as const;
 
 // `satisfies` keeps every language in sync with the English keys: adding a key
@@ -113,6 +114,7 @@ const zhCn = {
   "theme.toggle": "切换配色主题",
   "theme.light": "[明亮]",
   "theme.dark": "[黑暗]",
+  "style.toggle": "切换配色风格",
 } satisfies Record<keyof typeof en, string>;
 
 const zhTw = {
@@ -153,6 +155,7 @@ const zhTw = {
   "theme.toggle": "切換配色主題",
   "theme.light": "[明亮]",
   "theme.dark": "[黑暗]",
+  "style.toggle": "切換配色風格",
 } satisfies Record<keyof typeof en, string>;
 
 export const ui = {
