@@ -1,5 +1,8 @@
-// Every post gets its own spinning-ascii figure beside its title, generated
-// deterministically from the slug: a small stacked "totem" of chunky parts
+// Every post gets its own spinning-ascii figure beside its title. A post can
+// carry an authored figure related to its topic: drop a spinning-ascii figure
+// JSON at src/ascii-figures/<slug>.json and it is used as-is, in every
+// language. Posts without one get a figure generated deterministically from
+// the slug: a small stacked "totem" of chunky parts
 // (lathe/ball/box/cylinder/cone segments, ring accents, a topper, sometimes
 // an orbit ring with moons or a circle of orbs). The same slug always
 // generates the same figure, in every language, and no two slugs share one
@@ -37,7 +40,23 @@ function rng(seed: number): () => number {
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
+const authored = import.meta.glob<{ default: unknown }>("../ascii-figures/*.json", {
+  eager: true,
+});
+const authoredBySlug = new Map(
+  Object.entries(authored).map(([path, mod]) => [
+    path.split("/").pop()!.replace(/\.json$/, ""),
+    mod.default,
+  ]),
+);
+
 export function asciiFigureForSlug(slug: string): string {
+  const figure = authoredBySlug.get(slug);
+  if (figure) return JSON.stringify(figure);
+  return generatedFigureForSlug(slug);
+}
+
+function generatedFigureForSlug(slug: string): string {
   const rand = rng(hashSlug(slug));
   const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(rand() * arr.length)];
   const parts: Part[] = [];

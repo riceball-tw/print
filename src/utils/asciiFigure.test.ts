@@ -16,6 +16,11 @@ describe("asciiFigureForSlug", () => {
     }
   });
 
+  it("uses the authored figure when one exists for the slug", () => {
+    const figure = JSON.parse(asciiFigureForSlug("astro-islands-explained"));
+    expect(figure.name).toBe("islands");
+  });
+
   it("gives every slug its own figure", () => {
     const figures = new Set(
       Array.from({ length: 500 }, (_, i) => asciiFigureForSlug(`post-${i}`)),
