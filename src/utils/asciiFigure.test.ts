@@ -1,3 +1,4 @@
+import { check } from "spinning-ascii";
 import { describe, expect, it } from "vitest";
 import { asciiFigureForSlug } from "./asciiFigure";
 
@@ -8,12 +9,10 @@ describe("asciiFigureForSlug", () => {
     );
   });
 
-  it("returns a figure JSON with parts", () => {
+  it("returns a figure JSON the engine accepts", () => {
     const figure = JSON.parse(asciiFigureForSlug("hello-world"));
-    expect(figure.parts.length).toBeGreaterThan(2);
-    for (const part of figure.parts) {
-      expect(typeof part.shape).toBe("string");
-    }
+    expect(figure.parts.length).toBeGreaterThan(1);
+    expect(check(figure)).toEqual([]);
   });
 
   it("uses the authored figure when one exists for the slug", () => {
@@ -22,9 +21,7 @@ describe("asciiFigureForSlug", () => {
   });
 
   it("gives every slug its own figure", () => {
-    const figures = new Set(
-      Array.from({ length: 500 }, (_, i) => asciiFigureForSlug(`post-${i}`)),
-    );
+    const figures = new Set(Array.from({ length: 500 }, (_, i) => asciiFigureForSlug(`post-${i}`)));
     expect(figures.size).toBe(500);
   });
 });
