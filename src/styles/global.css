@@ -298,18 +298,17 @@ html[data-style="rose"][data-theme="dark"] {
    * font-size matches .prose so 68ch is the same measure.
    */
   .ascii-figure {
-    --fig-w: 6rem;
+    --fig-w: 14rem;
+    display: none;
     float: right;
     width: var(--fig-w);
     margin-inline-start: 1.5rem;
     margin-inline-end: max(0px, calc(100cqw - 68ch - var(--fig-w) - 1.5rem));
     font-size: 1.0625rem;
   }
-  @media (min-width: 40rem) {
-    .ascii-figure { --fig-w: 8rem; }
-  }
+  /* Below 64rem there is no room right of the measure, so no figure. */
   @media (min-width: 64rem) {
-    .ascii-figure { --fig-w: 14rem; }
+    .ascii-figure { display: block; }
   }
   @media (min-width: 80rem) {
     .ascii-figure { --fig-w: 18rem; }

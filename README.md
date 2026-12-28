@@ -156,7 +156,7 @@ Leave `video` unset and the post renders exactly as before.
 
 ### ASCII Title Figure
 
-Every post gets a spinning ASCII figure beside its title, drawn by [spinning-ascii](https://github.com/riceball-tw/spinning-ascii) in the theme's ink color. The figure is picked deterministically from the post slug — the same post always shows the same figure, in every language — and it floats in the room right of the prose measure, growing with the viewport (96px on phones, up to 320px on wide screens) while the title and first lines wrap around it. It is decorative (`aria-hidden`), pauses off-screen, and holds still under `prefers-reduced-motion`. The engine loads on post pages only.
+Every post gets its own spinning ASCII figure beside its title, drawn by [spinning-ascii](https://github.com/riceball-tw/spinning-ascii) in the theme's ink color. The figure is generated deterministically from the post slug — a small stacked totem whose shape is seeded by the slug, so every post has a unique one and the same post always shows the same figure, in every language. It floats in the room right of the prose measure and grows with the viewport (224px at 1024px wide, up to 320px on wide screens) while the title and first lines wrap around it; below 1024px there is no room, so it is not shown and the engine is not loaded. It is decorative (`aria-hidden`), pauses off-screen, and holds still under `prefers-reduced-motion`. The engine loads on post pages only.
 
 spinning-ascii is not on npm yet, so it is a GitHub dependency; `pnpm-workspace.yaml` allowlists its build script so `pnpm install` can prepare it.
 

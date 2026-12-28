@@ -14,7 +14,7 @@ export interface Props {
   /** Visible byline, from the optional `brand.author` site config. */
   author?: BrandAuthor;
   lang?: LanguageKey;
-  /** spinning-ascii figure name shown beside the title. Omit for none. */
+  /** spinning-ascii figure JSON shown beside the title. Omit for none. */
   asciiFigure?: string;
 }
 
@@ -73,6 +73,13 @@ const showUpdated =
 
 {asciiFigure && (
   <script>
-    import "spinning-ascii/tag";
+    // The figure only shows where there is room for it (see .ascii-figure),
+    // so only load the engine there too.
+    const room = matchMedia("(min-width: 64rem)");
+    const load = () => {
+      if (room.matches) import("spinning-ascii/tag");
+    };
+    load();
+    room.addEventListener("change", load);
   </script>
 )}

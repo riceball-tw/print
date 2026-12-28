@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ASCII_FIGURES, asciiFigureForSlug } from "./asciiFigure";
+import { asciiFigureForSlug } from "./asciiFigure";
 
 describe("asciiFigureForSlug", () => {
   it("is deterministic for a slug", () => {
@@ -8,16 +8,18 @@ describe("asciiFigureForSlug", () => {
     );
   });
 
-  it("always returns a curated figure", () => {
-    for (const slug of ["a", "hello-world", "p-vs-np-problem", "uptime-kuma"]) {
-      expect(ASCII_FIGURES).toContain(asciiFigureForSlug(slug));
+  it("returns a figure JSON with parts", () => {
+    const figure = JSON.parse(asciiFigureForSlug("hello-world"));
+    expect(figure.parts.length).toBeGreaterThan(2);
+    for (const part of figure.parts) {
+      expect(typeof part.shape).toBe("string");
     }
   });
 
-  it("spreads different slugs across figures", () => {
-    const picked = new Set(
-      Array.from({ length: 100 }, (_, i) => asciiFigureForSlug(`post-${i}`)),
+  it("gives every slug its own figure", () => {
+    const figures = new Set(
+      Array.from({ length: 500 }, (_, i) => asciiFigureForSlug(`post-${i}`)),
     );
-    expect(picked.size).toBeGreaterThan(ASCII_FIGURES.length / 2);
+    expect(figures.size).toBe(500);
   });
 });
