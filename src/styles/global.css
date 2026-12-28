@@ -289,6 +289,37 @@ html[data-style="rose"][data-theme="dark"] {
   }
 
   /*
+   * Spinning ASCII figure beside a post title. It floats in the room right
+   * of the prose measure and grows with the viewport, capped at 20rem; the
+   * title and the first lines of the body wrap around it instead of leaving
+   * an empty band under the title. The right margin keeps it beside the
+   * measure on wide screens rather than drifting to the article edge
+   * (100cqw is the article column, the @container on the post page).
+   * font-size matches .prose so 68ch is the same measure.
+   */
+  .ascii-figure {
+    /* Fluid: exactly the room right of the prose measure, capped. The left
+       edge stays beside the measure; the figure only grows rightward. */
+    --fig-w: clamp(14rem, calc(100cqw - 68ch - 1.5rem), 30rem);
+    display: none;
+    float: right;
+    width: var(--fig-w);
+    margin-inline-start: 1.5rem;
+    margin-inline-end: max(0px, calc(100cqw - 68ch - var(--fig-w) - 1.5rem));
+    font-size: 1.0625rem;
+  }
+  /* Below 64rem there is no room right of the measure, so no figure. */
+  @media (min-width: 64rem) {
+    .ascii-figure { display: block; }
+  }
+  /* A short post must not let the floated figure spill past the body. */
+  .prose::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  /*
    * TUI selection marker. The item a user is currently on is wrapped in square
    * brackets, like a highlighted row in a terminal menu. The brackets are
    * generated text on empty pseudo-elements and inherit the item's colour, so

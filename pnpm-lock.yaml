@@ -29,6 +29,9 @@ importers:
       satteri:
         specifier: 0.10.5
         version: 0.10.5
+      spinning-ascii:
+        specifier: github:riceball-tw/spinning-ascii
+        version: https://codeload.github.com/riceball-tw/spinning-ascii/tar.gz/076598dfca723b0b0dda86ae80e9979d7fe18ca0
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.10
@@ -1862,6 +1865,20 @@ packages:
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
+
+  spinning-ascii@https://codeload.github.com/riceball-tw/spinning-ascii/tar.gz/076598dfca723b0b0dda86ae80e9979d7fe18ca0:
+    resolution: {tarball: https://codeload.github.com/riceball-tw/spinning-ascii/tar.gz/076598dfca723b0b0dda86ae80e9979d7fe18ca0}
+    version: 0.1.0
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3.3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -3971,6 +3988,8 @@ snapshots:
   source-map-js@1.2.2: {}
 
   space-separated-tokens@2.0.2: {}
+
+  spinning-ascii@https://codeload.github.com/riceball-tw/spinning-ascii/tar.gz/076598dfca723b0b0dda86ae80e9979d7fe18ca0: {}
 
   std-env@4.3.0: {}
 

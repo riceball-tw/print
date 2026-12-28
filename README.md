@@ -154,6 +154,12 @@ video:
 
 Leave `video` unset and the post renders exactly as before.
 
+### ASCII Title Figure
+
+Every post gets its own spinning ASCII figure beside its title, drawn by [spinning-ascii](https://github.com/riceball-tw/spinning-ascii) in the theme's ink color. A post can carry an authored figure related to its topic: drop a [spinning-ascii figure JSON](https://github.com/riceball-tw/spinning-ascii) at `src/ascii-figures/<slug>.json` (eight demo posts ship with one as examples) and it is used as-is, in every language. Posts without one grow a cactus from their slug: one of ten species (saguaro, barrel, spiral, totem, prickly pear, moon cactus, candelabra, pincushion, crest, trailing) in one of eleven planters (from a terracotta pot to a teacup or a small terminal), sometimes in bloom, and usually with a small story around it, such as a hat, headphones, a perched bird, a rain cloud, or a UFO. Proportions are seeded too, so every post has its own and the same post always shows the same one. The generator is `src/utils/cactus.ts`. It floats in the room right of the prose measure and fills the room right of the prose measure as the viewport widens (224px at 1024px wide, up to 480px on wide screens) while the title and first lines wrap around it; below 1024px there is no room, so it is not shown and the engine is not loaded. It is decorative (`aria-hidden`), pauses off-screen, and holds still under `prefers-reduced-motion`. The engine loads on post pages only.
+
+spinning-ascii is not on npm yet, so it is a GitHub dependency; `pnpm-workspace.yaml` allowlists its build script so `pnpm install` can prepare it.
+
 ### Deployment
 
 `.github/workflows/deploy.yml` supports two targets that run in parallel after the build:
